@@ -1,9 +1,7 @@
-using System.Globalization;
 
 class Program
 {
-    // Верните, сколько студентов в группе имеют высокий балл:
-    // есть хотя бы одна оценка и средний балл >= minAverage.
+ 
     static int CountHigh(Student[] group, double minAverage)
     {
         int count = 0;
@@ -18,9 +16,6 @@ class Program
         return count;
     }
 
-    // Верните НОВЫЙ массив только из студентов с высоким баллом (правило то же, что в CountHigh),
-    // в том же порядке, что и в group. Длина массива — ровно число таких студентов.
-    // Новые объекты Student не создавайте: кладите в массив те же ссылки из group.
     static Student[] FindHigh(Student[] group, double minAverage)
     {
         int size = CountHigh(group, minAverage);
@@ -41,7 +36,7 @@ class Program
     static void Main()
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
-        CultureInfo.CurrentCulture = new CultureInfo("ru-RU"); // дробная часть через запятую
+        CultureInfo.CurrentCulture = new CultureInfo("ru-RU"); 
 
         Student[] group = SampleData.Group();
 
@@ -65,7 +60,7 @@ class Program
             Console.WriteLine(s);
     }
 
-    // Имена через запятую; null в массиве показывается как "null".
+    
     static string Names(Student[] a)
     {
         if (a.Length == 0) return "(пусто)";
