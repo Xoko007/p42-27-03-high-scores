@@ -6,8 +6,16 @@ class Program
     // есть хотя бы одна оценка и средний балл >= minAverage.
     static int CountHigh(Student[] group, double minAverage)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int count = 0;
+        for (int i = 0; i < group.Length; i++)
+        {
+            Student s = group[i];
+            if (s.HasScores && s.Average >= minAverage)
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     // Верните НОВЫЙ массив только из студентов с высоким баллом (правило то же, что в CountHigh),
@@ -15,8 +23,19 @@ class Program
     // Новые объекты Student не создавайте: кладите в массив те же ссылки из group.
     static Student[] FindHigh(Student[] group, double minAverage)
     {
-        // TODO: напишите решение здесь
-        return new Student[0];
+        int size = CountHigh(group, minAverage);
+        Student[] result = new Student[size];
+        int index = 0;
+        for (int i = 0; i < group.Length; i++)
+        {
+            Student s = group[i];
+            if (s.HasScores && s.Average >= minAverage)
+            {
+                result[index] = s;
+                index++;
+            }
+        }
+        return result;
     }
 
     static void Main()
